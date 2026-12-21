@@ -381,7 +381,7 @@ const APPS = [
   ["title","Graphics playout and titles as key + fill on Blackmagic.","BEAMtitle"],
   ["scribe","Live open-caption transcription display.","BEAMscribe"],
   ["atem","XVS-style control panel and menu for ATEM Constellation.","BEAMatem"],
-  ["pix","Drives an ATEM and Companion from a Broadcast Pix 1000 panel.","BEAMpix"],
+  ["pix","Drives an ATEM and Companion from a Broadcast Pix 1000 panel.",null,"Not released yet"],
   ["xvs","Practice trainer for the Sony XVS-G1 switcher.","BEAMxvs"],
   ["spec","Writes the Content Spec and Screen Scale deck from a show's screens.","BEAMspec"],
   ["wire","AV wiring diagrams with an equipment library and real connectors.","BEAMwire"],
@@ -405,7 +405,7 @@ document.getElementById("row1").innerHTML = r1 + r1;
 document.getElementById("row2").innerHTML = r2 + r2;
 document.getElementById("grid").innerHTML = APPS.map(([n,d,repo,plat]) => repo
   ? `<a class="app" href="https://github.com/BEAMevents/${repo}/releases" target="_blank" rel="noopener"><h3>BEAM<span>${n}</span></h3><p>${d}</p><small>${plat || "Mac + Windows"} ›</small></a>`
-  : `<div class="app"><h3>BEAM<span>${n}</span></h3><p>${d}</p><small class="pi">Raspberry Pi</small></div>`).join("");
+  : `<div class="app"><h3>BEAM<span>${n}</span></h3><p>${d}</p><small class="pi">${plat || ""}</small></div>`).join("");
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 /* ---------- nav colour + reveals ---------- */
