@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEAM shaders for Millumin</title>
+<meta name="description" content="Free ISF shaders for Millumin from BEAM event engineering: LED wall build animations, a wobbling projector grid and holding screens. Watch them live and download the .fs files.">
+<style>
+:root{
+  --orange:#f47021; --orange-hi:#ff9a4d; --ink:#0c0a09; --mute:#a8a19a; --line:rgba(255,255,255,.12);
+  --head:"Avenir Next","Futura","Century Gothic","Segoe UI",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:#fff;background:#070605;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.25);color:#fff}
+.btn.orange{background:linear-gradient(var(--orange-hi),var(--orange));color:#1a0c02;box-shadow:0 8px 30px rgba(244,112,33,.35)}
+.btn.big{font-size:17px;padding:14px 20px;border-radius:14px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:19px}
+.brand img{height:44px;width:auto;display:block}
+
+.head{padding:56px 0 40px;position:relative}
+.head::before{content:"";position:absolute;left:10%;top:-40px;width:760px;height:420px;background:radial-gradient(closest-side,rgba(244,112,33,.22),transparent);pointer-events:none}
+.head > *{position:relative}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-hi)}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin-top:12px}
+h1 em{font-style:normal;color:var(--orange)}
+.head p{font-size:18px;line-height:1.55;color:#d6d0ca;max-width:680px;margin:18px 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding-bottom:30px}
+.card{background:#12100f;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;background:#000 repeating-conic-gradient(#161413 0 25%,#0e0c0b 0 50%) 0 0/24px 24px}
+.screen canvas{display:block;width:100%;height:auto}
+.screen .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--mute);font-size:14px}
+.info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.info h2{font-size:24px}
+.info p{margin:0;color:#c9c2bb;font-size:15px;line-height:1.5;flex:1}
+.info .acts{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.info small{color:var(--mute);font-size:13px}
+
+.how{border-top:1px solid var(--line);padding:56px 0 30px}
+.how h2{font-size:32px}
+.how ol{margin:20px 0 0;padding-left:22px;max-width:760px;color:#d6d0ca;font-size:16px;line-height:1.6}
+.how li{margin-bottom:10px}
+.how code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+.how .note{color:var(--mute);font-size:14px;max-width:760px;margin-top:16px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.head{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../"><img src="../beam-logo.png" alt="BEAM event engineering"></a>
+    <a class="btn ghost" href="../">‹ All BEAM apps</a>
+  </div>
+
+  <header class="head">
+    <div class="kicker">ISF shaders for Millumin</div>
+    <h1>Shaders that <em>build the wall</em></h1>
+    <p>Generators we wrote for our own shows: LED walls that build themselves, a projector grid that will not sit still, and a couple of holding screens. They are playing live below. Free to download and drop into Millumin.</p>
+    <div class="row">
+      <a class="btn orange big" href="files/BEAM-Millumin-shaders.zip" download>Download all six <span aria-hidden="true">›</span></a>
+      <a class="btn ghost big" href="#how">How to load them</a>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="how" id="how">
+    <h2>Loading a shader in Millumin</h2>
+    <ol>
+      <li>Drag the <code>.fs</code> file into Millumin's Library, then drop it onto a layer like any other media. Or copy it into <code>~/Library/Millumin/ISF-sources/</code> and restart Millumin, so it shows up with the other shaders.</li>
+      <li>Select the layer and open its Properties. The shader's controls appear there and can be changed live, keyframed or mapped.</li>
+      <li>For the LED Wall shaders, set the layer to the wall's resolution. Tiles are measured in pixels (Tile Width and Tile Height), so the canvas size decides how many tiles there are. To fix the count instead, set Grid Size From to Columns &amp; Rows.</li>
+      <li>After editing a <code>.fs</code> file that Millumin has already loaded, restart Millumin to pick up the change.</li>
+    </ol>
+    <p class="note">These are ISF generators, so they should also load in other software that plays ISF shaders. We have only checked them with Millumin 5's shader engine. Panel names may differ a little between Millumin versions.</p>
+  </section>
+
+  <footer>
+    <span>© <span id="yr"></span> BEAM event engineering</span>
+    <span><a href="../">BEAM apps</a> &nbsp;·&nbsp; <a href="../#contact">Contact</a></span>
+  </footer>
+</div>
+
+<script src="isf.js"></script>
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// [file, title, description, width, height, settings for the preview]
+const WALL = { tileWidth: 128, tileHeight: 128 };   // a 10 x 6 wall on the 1280 x 768 preview
+const SHADERS = [
+  ["LED Wall Builder.fs", "LED Wall Builder", "A builder carries in one LED tile at a time and sets it in place until the wall is full, then takes it down again. Sixteen builders to pick from, including a dog, a duck, a robot and a mariachi.", 1280, 768, { ...WALL, builder: 16 }],
+  ["LED Wall Stack.fs", "LED Wall Stack", "Falling-block pieces made of LED tiles drop in, slide and rotate into place until the wall is full. Then the whole wall explodes and it starts again.", 1280, 768, WALL],
+  ["LED Wall Wave.fs", "LED Wall Wave", "A wave sweeps across the wall and each tile crashes into its slot as the wave reaches it. After a hold, a second wave washes the tiles away.", 1280, 768, WALL],
+  ["Projector Grid Wobble.fs", "Projector Grid Wobble", "A classic projector alignment grid with centre cross, circles, diagonals and a colour-coded edge frame, except the lines wobble in a silly way.", 1280, 720, {}],
+  ["DVD_Bounce.fs", "DVD Bounce", "Your logo bounces around the screen like the old screensaver and can change colour on every wall hit. The background is transparent, so layers underneath stay visible.", 1280, 720, {}],
+  ["BSOD_Update.fs", "BSOD Update", "A blue update screen that tells everyone not to power down, with a percent that counts up and hours that count down. A holding screen for the brave.", 1280, 720, {}],
+];
+
+const grid = document.getElementById("grid");
+const players = [];
+for (const [file, title, text, w, h, values] of SHADERS) {
+  const card = document.createElement("article");
+  card.className = "card";
+  const url = "files/" + encodeURIComponent(file);
+  card.innerHTML = `<div class="screen"><canvas width="${w}" height="${h}" role="img" aria-label="${title} playing"></canvas><div class="msg">Loading…</div></div>
+    <div class="info"><h2>${title}</h2><p>${text}</p>
+    <div class="acts"><small>${file}</small><a class="btn orange" href="${url}" download="${file}">Download <span aria-hidden="true">›</span></a></div></div>`;
+  grid.appendChild(card);
+  players.push({ file: url, w, h, values, canvas: card.querySelector("canvas"), msg: card.querySelector(".msg"), seen: false, r: null, state: "idle" });
+}
+
+// A shader is only loaded when its card first comes on screen, and only drawn while it is on screen.
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+async function start(p) {
+  p.state = "loading";
+  try {
+    const src = await (await fetch(p.file)).text();
+    const r = new ISF.ISFRenderer(p.canvas);
+    r.setSize(p.w, p.h);
+    const parsed = ISF.parseISF(src, p.file);
+    r.load(parsed);
+    r.setValues(Object.assign(ISF.defaultValues(parsed), p.values));
+    for (const inp of parsed.inputs) if (inp.type === "image") r.setImage(inp.name, ISF.placeholderImage());
+    p.r = r; p.state = "playing"; p.msg.remove();
+    if (still) r.render(8);
+  } catch (e) {
+    p.state = "failed";
+    p.msg.textContent = "This preview needs WebGL 2, which this browser did not give us. The download still works.";
+    console.warn(p.file, e);
+  }
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const p = players.find(q => q.canvas === e.target);
+  p.seen = e.isIntersecting;
+  if (p.seen && p.state === "idle") start(p);
+}), { rootMargin: "200px" });
+players.forEach(p => io.observe(p.canvas));
+
+const t0 = performance.now();
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (still) return;
+  const t = (now - t0) / 1000;
+  for (const p of players) if (p.seen && p.state === "playing" && !p.r.lost) { try { p.r.render(t); } catch (e) {} }
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

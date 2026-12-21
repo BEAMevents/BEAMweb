@@ -146,6 +146,7 @@ dialog.contact::backdrop{background:rgba(7,6,5,.72);backdrop-filter:blur(6px);-w
 .contact .sent .acts{justify-content:center;margin-top:18px}
 @media (max-width:520px){.contact .two{grid-template-columns:1fr}.contact form,.contact .sent{padding:22px}}
 
+.hero-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .cta{background:#070605;color:#fff;text-align:center;padding:120px 24px;position:relative;overflow:hidden}
 .cta::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(244,112,33,.25),transparent)}
 .cta > *{position:relative}
@@ -191,6 +192,7 @@ footer{padding:44px 0}
     <a class="link" href="#plan">Plan</a>
     <a class="link" href="#rig">Rig</a>
     <a class="link" href="#apps">All apps</a>
+    <a class="link" href="shaders/">Shaders</a>
   </div>
   <div class="nav-cta">
     <a class="btn ghost" href="#contact" data-contact>Contact</a>
@@ -205,7 +207,8 @@ footer{padding:44px 0}
     <a class="badge" href="#apps"><i></i>Mac + Windows apps for live events &nbsp;›</a>
     <h1>The toolkit that runs the <em>show</em></h1>
     <p>BEAM event engineering builds the software we wanted on show site: slide control, stage timers, color grading, calibration, playout and the paperwork in between.</p>
-    <a class="btn orange big" href="#apps" id="cta">See the apps <span aria-hidden="true">›</span></a>
+    <div class="hero-row"><a class="btn orange big" href="#apps" id="cta">See the apps <span aria-hidden="true">›</span></a>
+    <a class="btn ghost big" href="shaders/">Millumin shaders <span aria-hidden="true">›</span></a></div>
   </div>
 </section>
 
@@ -359,7 +362,7 @@ footer{padding:44px 0}
     <div class="foot">
       <img src="beam-logo.png" alt="BEAM event engineering">
       <nav>
-        <a href="#show">Show</a><a href="#picture">Picture</a><a href="#plan">Plan</a><a href="#rig">Rig</a><a href="#apps">All apps</a>
+        <a href="#show">Show</a><a href="#picture">Picture</a><a href="#plan">Plan</a><a href="#rig">Rig</a><a href="#apps">All apps</a><a href="shaders/">Shaders</a>
         <a href="https://github.com/BEAMevents">GitHub</a><a href="#contact" data-contact>Contact</a>
       </nav>
     </div>
