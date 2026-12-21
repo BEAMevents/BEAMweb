@@ -70,7 +70,7 @@ footer a:hover{color:#fff}
     <h1>Shaders that <em>build the wall</em></h1>
     <p>Generators we wrote for our own shows: LED walls that build themselves, a projector grid that will not sit still, and a couple of holding screens. They are playing live below. Free to download and drop into Millumin.</p>
     <div class="row">
-      <a class="btn orange big" href="files/BEAM-Millumin-shaders.zip" download>Download all seven <span aria-hidden="true">›</span></a>
+      <a class="btn orange big" href="files/BEAM-Millumin-shaders.zip" download>Download all eight <span aria-hidden="true">›</span></a>
       <a class="btn ghost big" href="#how">How to load them</a>
     </div>
   </header>
@@ -84,6 +84,7 @@ footer a:hover{color:#fff}
       <li>Select the layer and open its Properties. The shader's controls appear there and can be changed live, keyframed or mapped.</li>
       <li>For the LED Wall shaders, set the layer to the wall's resolution. Tiles are measured in pixels (Tile Width and Tile Height), so the canvas size decides how many tiles there are. To fix the count instead, set Grid Size From to Columns &amp; Rows.</li>
       <li>LED Wall Vacuum comes as two files, the shader and its picture. Always keep them in the same folder and copy both together: Millumin can crash if the picture is missing.</li>
+      <li>LED Wall Meters needs audio from Millumin. Open Interactions, add an interaction of the Audio type, pick the audio input, the channel and Low, Medium, High or All, then set its action to one of the shader's Level sliders. Use one interaction for each meter. Turn on Demo to see the meters move with no audio connected.</li>
       <li>After editing a <code>.fs</code> file that Millumin has already loaded, restart Millumin to pick up the change.</li>
     </ol>
     <p class="note">These are ISF generators, so they should also load in other software that plays ISF shaders. We have only checked them with Millumin 5's shader engine. Panel names may differ a little between Millumin versions.</p>
@@ -106,6 +107,7 @@ const SHADERS = [
   ["LED Wall Stack.fs", "LED Wall Stack", "Falling-block pieces made of LED tiles drop in, slide and rotate into place until the wall is full. Then the whole wall explodes and it starts again.", 1280, 768, WALL],
   ["LED Wall Wave.fs", "LED Wall Wave", "A wave sweeps across the wall and each tile crashes into its slot as the wave reaches it. After a hold, a second wave washes the tiles away.", 1280, 768, WALL],
   ["LED Wall Vacuum.fs", "LED Wall Vacuum", "A man with a vacuum cleaner works back and forth across the wall, row by row, sucking up the tiles. When he reaches the end they all pop back up. The download has the shader and its picture: keep the two together.", 1280, 768, WALL, "LED Wall Vacuum.zip"],
+  ["LED Wall Meters.fs", "LED Wall Meters", "The LED tiles work as audio level meters: each column lights from the bottom up in green, yellow and red, with a peak-hold tile. Millumin's Audio interaction drives up to eight meters, so the wall can show levels or a spectrum. The preview is playing its built-in demo.", 1280, 768, { ...WALL, demo: true }],
   ["Projector Grid Wobble.fs", "Projector Grid Wobble", "A classic projector alignment grid with centre cross, circles, diagonals and a colour-coded edge frame, except the lines wobble in a silly way.", 1280, 720, {}],
   ["DVD_Bounce.fs", "DVD Bounce", "Your logo bounces around the screen like the old screensaver and can change colour on every wall hit. The background is transparent, so layers underneath stay visible.", 1280, 720, {}],
   ["BSOD_Update.fs", "BSOD Update", "A blue update screen that tells everyone not to power down, with a percent that counts up and hours that count down. A holding screen for the brave.", 1280, 720, {}],
