@@ -125,6 +125,18 @@ a.app:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 1
 .app small.pi{color:var(--mute)}
 
 /* cta */
+/* ---------- closing note ---------- */
+.tide{text-align:center;padding:100px 0 70px}
+.tide .wrap{max-width:860px}
+.tide .say{font-size:20px;line-height:1.6;color:#57514c;margin:22px auto 0}
+.tide .help{display:flex;align-items:center;gap:26px;text-align:left;margin:44px 0 0;padding:28px 30px;border:1px solid var(--line);border-radius:20px;background:#faf8f6}
+.tide .help h3{font-size:22px}
+.tide .help p{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:1.55}
+.tide .help .btn{flex:none}
+.tide .thanks{font-family:var(--head);font-size:clamp(22px,2.6vw,28px);line-height:1.35;margin:48px auto 0;max-width:640px}
+.tide .thanks b{color:var(--orange)}
+@media (max-width:700px){.tide .help{flex-direction:column;align-items:flex-start}}
+
 /* ---------- contact form ---------- */
 dialog.contact{width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:#12100f;color:#fff;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 dialog.contact::backdrop{background:rgba(7,6,5,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -360,6 +372,22 @@ footer{padding:44px 0}
   <div class="row">
     <a class="btn orange big" href="#apps">Get the apps <span aria-hidden="true">›</span></a>
     <a class="btn ghost big" href="#contact" data-contact>Talk to BEAM</a>
+  </div>
+</section>
+
+<section class="tide" id="team">
+  <div class="wrap">
+    <div class="kicker">Why we share these</div>
+    <h2>A rising tide lifts all boats</h2>
+    <p class="say">We built these apps for our own shows, then put them out free for anyone to use. Our whole industry gets better when professionals have better tools, and every crew that looks more professional lifts the rest of us with it.</p>
+    <div class="help">
+      <div>
+        <h3>Found a bug? Want a feature?</h3>
+        <p>Sending a Diagnostics file is a huge help in making BEAM apps better. Use Send Diagnostics to BEAM in the app, add a line about what went wrong or what you wish it did, and it comes straight to us.</p>
+      </div>
+      <a class="btn dark big" href="#contact" data-contact>Tell us about it <span aria-hidden="true">›</span></a>
+    </div>
+    <p class="thanks"><b>Thank you.</b> If you run these apps on your shows, you are part of the team, and we truly mean that.</p>
   </div>
 </section>
 </main>
