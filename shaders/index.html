@@ -128,7 +128,7 @@ for (const [file, title, text, w, h, values, bundle] of SHADERS) {
 }
 
 // A shader is only loaded when its card first comes on screen, and only drawn while it is on screen.
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const still = false;   // always play, even when the computer asks for reduced motion
 async function start(p) {
   p.state = "loading";
   try {

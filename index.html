@@ -185,11 +185,6 @@ footer{padding:44px 0}
   .wrap{padding:0 22px}
 }
 @media (max-width:350px){.nav-cta .ghost{display:none}}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .track{animation:none}
-  .reveal{opacity:1;transform:none;transition:none}
-}
 </style>
 </head>
 <body>
@@ -539,7 +534,7 @@ img.src = LOGO_SRC;
 
 function startField(pts, bx, by, bw, bh){
   const cv = document.getElementById("field"), g = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const still = false;   // always animate, even when the computer asks for reduced motion (show PCs often have Windows animations off)
   const COLORS = ["#f47021","#f47021","#ff8a3c","#ffa55e","#ffc48f","#e8620f"];
   let W=0, H=0, dpr=1, P=[], box=null, mouse={x:-9999,y:-9999,on:false}, form=0, formGoal=0, shown=0, t0=performance.now();
   const nPts = pts.length/2;
