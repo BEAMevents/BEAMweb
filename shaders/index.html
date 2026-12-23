@@ -70,7 +70,7 @@ footer a:hover{color:#fff}
     <h1>Shaders that <em>build the wall</em></h1>
     <p>Generators we wrote for our own shows: LED walls that build themselves, a projector grid that will not sit still, and a couple of holding screens. They are playing live below. Free to download and drop into Millumin.</p>
     <div class="row">
-      <a class="btn orange big" href="files/BEAM-Millumin-shaders.zip" download>Download all eight <span aria-hidden="true">›</span></a>
+      <a class="btn orange big" href="files/BEAM-Millumin-shaders.zip" download>Download all nine <span aria-hidden="true">›</span></a>
       <a class="btn ghost big" href="#how">How to load them</a>
     </div>
   </header>
@@ -107,6 +107,7 @@ const SHADERS = [
   ["LED Wall Stack.fs", "LED Wall Stack", "Falling-block pieces made of LED tiles drop in, slide and rotate into place until the wall is full. Then the whole wall explodes and it starts again.", 1280, 768, WALL],
   ["LED Wall Wave.fs", "LED Wall Wave", "A wave sweeps across the wall and each tile crashes into its slot as the wave reaches it. After a hold, a second wave washes the tiles away.", 1280, 768, WALL],
   ["LED Wall Vacuum.fs", "LED Wall Vacuum", "A man with a vacuum cleaner works back and forth across the wall, row by row, sucking up the tiles. When he reaches the end they all pop back up. The download has the shader and its picture: keep the two together.", 1280, 768, WALL, "LED Wall Vacuum.zip"],
+  ["LED Wall Minecraft.fs", "LED Wall Minecraft", "A blocky voxel miner digs out the wall one tile at a time with a pickaxe, each tile cracking and bursting into cubes. Then he carries the panels back and rebuilds it. Four miners to pick from.", 1280, 768, WALL],
   ["LED Wall Meters.fs", "LED Wall Meters", "The LED tiles work as audio level meters: each column lights from the bottom up in green, yellow and red, with a peak-hold tile. Millumin's Audio interaction drives up to eight meters, so the wall can show levels or a spectrum. The preview is playing its built-in demo.", 1280, 768, { ...WALL, demo: true }],
   ["Projector Grid Wobble.fs", "Projector Grid Wobble", "A classic projector alignment grid with centre cross, circles, diagonals and a colour-coded edge frame, except the lines wobble in a silly way.", 1280, 720, {}],
   ["DVD_Bounce.fs", "DVD Bounce", "Your logo bounces around the screen like the old screensaver and can change colour on every wall hit. The background is transparent, so layers underneath stay visible.", 1280, 720, {}],
