@@ -20,11 +20,17 @@ h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;margin:0}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.25);color:#fff}
 .btn.orange{background:linear-gradient(var(--orange-hi),var(--orange));color:#1a0c02;box-shadow:0 8px 30px rgba(244,112,33,.35)}
-.split{display:inline-flex;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);overflow:hidden}
-.split a{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:17px;padding:14px 18px;color:#fff;transition:background .15s,color .15s}
-.split a + a{border-left:1px solid rgba(255,255,255,.25)}
-.split a:hover{background:var(--orange);color:#1a0c02}
+.appbox{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:34px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.05)}
+.appbox h2{font-size:26px;margin-top:6px}
+.head .appbox p{font-size:16px;margin:8px 0 0;max-width:560px}
+.appget{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.appget small{color:var(--mute);font-size:13px}
+.split{display:inline-flex;border-radius:14px;overflow:hidden;background:linear-gradient(var(--orange-hi),var(--orange));box-shadow:0 8px 30px rgba(244,112,33,.3)}
+.split a{display:inline-flex;align-items:center;justify-content:center;min-width:128px;text-decoration:none;font-weight:700;font-size:17px;padding:14px 20px;color:#1a0c02;transition:background .15s}
+.split a + a{border-left:1px solid rgba(26,12,2,.28)}
+.split a:hover{background:rgba(255,255,255,.22)}
 .split a.busy{opacity:.7;cursor:default}
+@media (max-width:760px){.appbox{flex-direction:column;align-items:flex-start}.appget{align-items:flex-start}}
 .btn.big{font-size:17px;padding:14px 20px;border-radius:14px}
 
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
@@ -77,10 +83,20 @@ footer a:hover{color:#fff}
     <div class="row">
       <a class="btn orange big" href="files/BEAM-Millumin-shaders.zip" download>Download all nine <span aria-hidden="true">›</span></a>
       <a class="btn ghost big" href="#how">How to load them</a>
-      <span class="split" role="group" aria-label="Download the BEAMshaders app">
-        <a class="get" href="https://github.com/BEAMevents/BEAMshaders/releases" data-os="mac" title="BEAMshaders plays these shaders fullscreen on any display, without Millumin. Downloads the newest Mac version (Apple silicon).">BEAMshaders for Mac</a>
-        <a class="get" href="https://github.com/BEAMevents/BEAMshaders/releases" data-os="win" title="BEAMshaders plays these shaders fullscreen on any display, without Millumin. Downloads the newest Windows installer.">for Windows</a>
-      </span>
+    </div>
+    <div class="appbox">
+      <div class="apptext">
+        <div class="kicker">No Millumin? Use the app</div>
+        <h2>BEAMshaders</h2>
+        <p>Our free app plays these shaders, or any ISF shader, fullscreen on any display. All nine are built in.</p>
+      </div>
+      <div class="appget">
+        <span class="split" role="group" aria-label="Download the BEAMshaders app">
+          <a class="get" href="https://github.com/BEAMevents/BEAMshaders/releases" data-os="mac" title="Downloads the newest Mac version (Apple silicon)">Mac</a>
+          <a class="get" href="https://github.com/BEAMevents/BEAMshaders/releases" data-os="win" title="Downloads the newest Windows installer">Windows</a>
+        </span>
+        <small>Download the app for your computer</small>
+      </div>
     </div>
   </header>
 
