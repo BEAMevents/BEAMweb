@@ -72,7 +72,8 @@ footer a:hover{color:#fff}
     <div class="row">
       <a class="btn orange big" href="files/BEAM-Millumin-shaders.zip" download>Download all nine <span aria-hidden="true">›</span></a>
       <a class="btn ghost big" href="#how">How to load them</a>
-      <a class="btn ghost big" href="https://github.com/BEAMevents/BEAMshaders/releases" title="BEAMshaders plays these shaders fullscreen on any display, without Millumin. Mac and Windows.">Get the BEAMshaders app <span aria-hidden="true">›</span></a>
+      <a class="btn ghost big get" href="https://github.com/BEAMevents/BEAMshaders/releases" data-os="mac" title="BEAMshaders plays these shaders fullscreen on any display, without Millumin. Downloads the newest Mac version (Apple silicon).">BEAMshaders app for Mac <span aria-hidden="true">›</span></a>
+      <a class="btn ghost big get" href="https://github.com/BEAMevents/BEAMshaders/releases" data-os="win" title="BEAMshaders plays these shaders fullscreen on any display, without Millumin. Downloads the newest Windows installer.">BEAMshaders app for Windows <span aria-hidden="true">›</span></a>
     </div>
   </header>
 
@@ -100,6 +101,31 @@ footer a:hover{color:#fff}
 <script src="isf.js"></script>
 <script>
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+// The two app buttons download the newest BEAMshaders installer: a click asks GitHub which file is
+// the latest for that computer. If that can't be done, the releases page opens instead.
+let newest = null;
+document.querySelectorAll("a.get[data-os]").forEach(a => a.addEventListener("click", async e => {
+  e.preventDefault();
+  if (a.classList.contains("busy")) return;
+  const label = a.innerHTML;
+  a.classList.add("busy"); a.textContent = "Finding…";
+  try {
+    newest = newest || fetch("https://api.github.com/repos/BEAMevents/BEAMshaders/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const rel = await newest;
+    const want = a.dataset.os === "mac" ? /\.dmg$/i : /-Setup-.*\.exe$/i;
+    const file = (rel.assets || []).find(f => want.test(f.name));
+    if (!file) throw new Error("no file");
+    location.href = file.browser_download_url;
+    a.textContent = "Downloading…";
+    setTimeout(() => { a.innerHTML = label; a.classList.remove("busy"); }, 4000);
+  } catch (err) {
+    newest = null;
+    a.innerHTML = label; a.classList.remove("busy");
+    window.open(a.href, "_blank", "noopener");
+  }
+}));
 
 // [file, title, description, width, height, settings for the preview]
 const WALL = { tileWidth: 128, tileHeight: 128 };   // a 10 x 6 wall on the 1280 x 768 preview
