@@ -116,12 +116,20 @@ h2{font-size:clamp(32px,4.4vw,50px);line-height:1.06}
 /* apps grid */
 .apps{background:#faf8f6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:44px}
-.app{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.app{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .18s,box-shadow .18s,border-color .18s}
 a.app:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 16px 36px rgba(244,112,33,.16)}
 .app h3{font-size:19px}
 .app h3 span{color:var(--orange)}
 .app p{margin:8px 0 14px;font-size:14px;line-height:1.45;color:var(--mute)}
 .app small{font-size:12px;font-weight:700;color:var(--orange-lo)}
+.app{display:flex;flex-direction:column}
+.app p{flex:1}
+.gets{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.get{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#faf8f6;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+.get:hover{background:var(--orange);border-color:var(--orange);color:#1a0c02}
+.get.busy{opacity:.7;cursor:default}
+.gets .all{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none}
+.gets .all:hover{color:var(--orange-lo)}
 .app small.pi{color:var(--mute)}
 
 /* cta */
@@ -361,7 +369,7 @@ footer{padding:44px 0}
   <div class="wrap">
     <div class="kicker">All apps</div>
     <h2>One home for every BEAM app</h2>
-    <p class="lead">Each card opens that app's releases page, newest version first, with the Mac and Windows downloads.</p>
+    <p class="lead">Pick Mac or Windows on a card and the newest installer starts downloading. All versions opens that app's page on GitHub.</p>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -523,9 +531,45 @@ const half = Math.ceil(CHIPS.length/2);
 const r1 = CHIPS.slice(0,half).map(chip).join(""), r2 = CHIPS.slice(half).map(chip).join("");
 document.getElementById("row1").innerHTML = r1 + r1;
 document.getElementById("row2").innerHTML = r2 + r2;
-document.getElementById("grid").innerHTML = APPS.map(([n,d,repo,plat]) => repo
-  ? `<a class="app" href="https://github.com/BEAMevents/${repo}/releases" target="_blank" rel="noopener"><h3>BEAM<span>${n}</span></h3><p>${d}</p><small>${plat || "Mac + Windows"} ›</small></a>`
-  : `<div class="app"><h3>BEAM<span>${n}</span></h3><p>${d}</p><small class="pi">${plat || ""}</small></div>`).join("");
+// Cards: a Mac and a Windows button that download the newest installer straight away. An app that
+// is only for one of them gets one button; anything else (Raspberry Pi) links to its releases page.
+const releases = repo => `https://github.com/BEAMevents/${repo}/releases`;
+const dl = (repo, os, label, tip) => `<a class="get" href="${releases(repo)}" data-repo="${repo}" data-os="${os}" title="${tip}">${label}</a>`;
+document.getElementById("grid").innerHTML = APPS.map(([n,d,repo,plat]) => {
+  const head = `<h3>BEAM<span>${n}</span></h3><p>${d}</p>`;
+  if (!repo) return `<div class="app">${head}<small class="pi">${plat || ""}</small></div>`;
+  const both = !plat || plat === "Mac + Windows";
+  const btns = (both || plat === "Mac" ? dl(repo, "mac", "Mac", "Download the newest Mac version (Apple silicon)") : "")
+             + (both || plat === "Windows" ? dl(repo, "win", "Windows", "Download the newest Windows installer") : "");
+  return `<div class="app">${head}<div class="gets">${btns || `<a class="get" href="${releases(repo)}" target="_blank" rel="noopener">${plat} ›</a>`}`
+       + (btns ? `<a class="all" href="${releases(repo)}" target="_blank" rel="noopener" title="All downloads and release notes on GitHub">All versions ›</a>` : "") + `</div></div>`;
+}).join("");
+
+// A click asks GitHub which file is the newest for that computer, then starts the download.
+// If that can't be done (offline, GitHub busy), the releases page opens instead.
+const newest = {};
+document.getElementById("grid").addEventListener("click", async e => {
+  const a = e.target.closest("a.get[data-repo]");
+  if (!a || a.classList.contains("busy")) return;
+  e.preventDefault();
+  const { repo, os } = a.dataset, label = a.textContent;
+  a.classList.add("busy"); a.textContent = "Finding…";
+  try {
+    newest[repo] = newest[repo] || fetch(`https://api.github.com/repos/BEAMevents/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const rel = await newest[repo];
+    const want = os === "mac" ? /\.dmg$/i : /-Setup-.*\.exe$/i;
+    const file = (rel.assets || []).find(f => want.test(f.name));
+    if (!file) throw new Error("no file");
+    location.href = file.browser_download_url;
+    a.textContent = "Downloading…";
+    setTimeout(() => { a.textContent = label; a.classList.remove("busy"); }, 4000);
+  } catch (err) {
+    delete newest[repo];
+    a.textContent = label; a.classList.remove("busy");
+    window.open(releases(repo), "_blank", "noopener");
+  }
+});
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 /* ---------- nav colour + reveals ---------- */
