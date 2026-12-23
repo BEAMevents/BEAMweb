@@ -125,8 +125,10 @@ a.app:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 1
 .app{display:flex;flex-direction:column}
 .app p{flex:1}
 .gets{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.get{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#faf8f6;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
-.get:hover{background:var(--orange);border-color:var(--orange);color:#1a0c02}
+.split{display:inline-flex;border-radius:10px;overflow:hidden;background:linear-gradient(var(--orange-hi),var(--orange));box-shadow:0 4px 14px rgba(244,112,33,.22)}
+.get{display:inline-flex;align-items:center;justify-content:center;min-width:76px;text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;color:#1a0c02;transition:background .15s}
+.get + .get{border-left:1px solid rgba(26,12,2,.28)}
+.get:hover{background:rgba(255,255,255,.25)}
 .get.busy{opacity:.7;cursor:default}
 .gets .all{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none}
 .gets .all:hover{color:var(--orange-lo)}
@@ -539,7 +541,7 @@ document.getElementById("grid").innerHTML = APPS.map(([n,d,repo,plat]) => {
   const both = !plat || plat === "Mac + Windows";
   const btns = (both || plat === "Mac" ? dl(repo, "mac", "Mac", "Download the newest Mac version (Apple silicon)") : "")
              + (both || plat === "Windows" ? dl(repo, "win", "Windows", "Download the newest Windows installer") : "");
-  return `<div class="app">${head}<div class="gets">${btns || `<a class="get" href="${releases(repo)}" target="_blank" rel="noopener">${plat} ›</a>`}`
+  return `<div class="app">${head}<div class="gets"><span class="split">${btns || `<a class="get" href="${releases(repo)}" target="_blank" rel="noopener">${plat} ›</a>`}</span>`
        + (btns ? `<a class="all" href="${releases(repo)}" target="_blank" rel="noopener" title="All downloads and release notes on GitHub">All versions ›</a>` : "") + `</div></div>`;
 }).join("");
 
