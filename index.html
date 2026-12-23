@@ -267,7 +267,7 @@ footer{padding:44px 0}
       <p>The apps that sit in front of you from doors to walk-out.</p>
       <ul>
         <li><b>BEAMppt</b> · PowerPoint show control with displays, stage timer, remote, slide sync and Stream Deck keys.</li>
-        <li><b>BEAMtime</b> · A stage timer on Raspberry Pis: one controls, any number show the clock.</li>
+        <li><b>BEAMtime</b> · A stage timer: a Mac, PC or Raspberry Pi controls, any number of Pis show the clock.</li>
         <li><b>BEAMmv</b> · Pictures and videos sent from a web page become buttons that play out as fill + key.</li>
         <li><b>BEAMtitle</b> · Titles, bugs and crawlers out as key + fill on Blackmagic.</li>
         <li><b>BEAMvirtual</b> · A video playlist that meeting apps see as a webcam, with loop controls.</li>
@@ -501,7 +501,7 @@ const CHIPS = [
 ];
 const APPS = [
   ["ppt","PowerPoint show control: displays, stage timer, remote, slide sync and Stream Deck.","BEAMppt"],
-  ["time","Stage timer for Raspberry Pi: one controls, any number show the clock.","BEAMtimer","Raspberry Pi"],
+  ["time","Stage timer: a Mac, PC or Raspberry Pi controls, any number of Pis show the clock.","BEAMtime","Mac + Windows + Raspberry Pi","BEAMtimer"],
   ["grade","Live color grading through Blackmagic DeckLink, with 3D LUT export.","BEAMgrade"],
   ["cal","Measures monitors, projectors and LED walls against SDR or HDR targets.","BEAMcal"],
   ["mv","Live media playout: uploads from a web page become on-air buttons.","BEAMmv"],
@@ -534,16 +534,17 @@ document.getElementById("row1").innerHTML = r1 + r1;
 document.getElementById("row2").innerHTML = r2 + r2;
 // Cards: a Mac and a Windows button that download the newest installer straight away. An app that
 // is only for one of them gets one button; anything else (Raspberry Pi) links to its releases page.
+// A fifth value is the repo of the Raspberry Pi version, when that is not the app's own repo.
 const releases = repo => `https://github.com/BEAMevents/${repo}/releases`;
 const dl = (repo, os, label, tip) => `<a class="get" href="${releases(repo)}" data-repo="${repo}" data-os="${os}" title="${tip}">${label}</a>`;
-document.getElementById("grid").innerHTML = APPS.map(([n,d,repo,plat]) => {
+document.getElementById("grid").innerHTML = APPS.map(([n,d,repo,plat,piRepo]) => {
   const head = `<h3>BEAM<span>${n}</span></h3><p>${d}</p>`;
   if (!repo) return `<div class="app">${head}<small class="pi">${plat || ""}</small></div>`;
   const pi = /^Mac \+ Windows \+ Raspberry Pi$/.test(plat || "");   // also has a Raspberry Pi version: third button opens the releases page
   const both = !plat || plat === "Mac + Windows" || pi;
   const btns = (both || plat === "Mac" ? dl(repo, "mac", "Mac", "Download the newest Mac version (Apple silicon)") : "")
              + (both || plat === "Windows" ? dl(repo, "win", "Windows", "Download the newest Windows installer") : "")
-             + (pi ? `<a class="get" href="${releases(repo)}" target="_blank" rel="noopener" title="The Raspberry Pi version and how to install it, on GitHub">Raspberry Pi</a>` : "");
+             + (pi ? `<a class="get" href="${releases(piRepo || repo)}" target="_blank" rel="noopener" title="The Raspberry Pi version and how to install it, on GitHub">Raspberry Pi</a>` : "");
   return `<div class="app">${head}<div class="gets"><span class="split${pi ? " three" : ""}">${btns || `<a class="get" href="${releases(repo)}" target="_blank" rel="noopener">${plat} ›</a>`}</span>`
        + (btns ? `<a class="all" href="${releases(repo)}" target="_blank" rel="noopener" title="All downloads and release notes on GitHub">All versions ›</a>` : "") + `</div></div>`;
 }).join("");
